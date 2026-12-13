@@ -1965,7 +1965,7 @@ pub fn apply_op23_for_test(
 /// `prev_planar` and `cur_planar` are the row-major flat arrays of
 /// bitplane rows in IFF order (`planes_per_row = n_planes + mask_plane`),
 /// each row being `row_bytes` long, in the same shape used by the
-/// decoder ([`apply_op5`]). They must agree in dimensions and in the
+/// decoder (`apply_op5`). They must agree in dimensions and in the
 /// number of stored colour planes.
 ///
 /// The output is the bytes of the `BODY` chunk: a 32-byte pointer
@@ -2312,7 +2312,7 @@ pub fn encode_anim_op5_timed(frames: &[IlbmImage], timing: &[FrameTiming]) -> Re
 /// planar bitmaps, then run-length-encoded. `prev_planar` and
 /// `cur_planar` are the row-major flat arrays of bitplane rows in IFF
 /// order (`planes_per_row = n_planes + mask_plane`), each row
-/// `row_bytes` long — the same shape the decoder ([`apply_op1`])
+/// `row_bytes` long — the same shape the decoder (`apply_op1`)
 /// produces. The output is a ByteRun1 BODY: each XOR row is packed
 /// independently, exactly as the seed-frame BODY would be, so the
 /// running [`parse_anim`] op-1 path decodes it directly.
@@ -2449,7 +2449,7 @@ pub fn encode_anim_op1_timed(frames: &[IlbmImage], timing: &[FrameTiming]) -> Re
 /// `prev_planar` and `cur_planar` are the row-major flat arrays of
 /// bitplane rows in IFF order (`planes_per_row = n_planes +
 /// mask_plane`), each row being `row_bytes` long, in the same shape
-/// used by the decoder ([`apply_op7`]). They must agree in
+/// used by the decoder (`apply_op7`). They must agree in
 /// dimensions and in the number of stored colour planes.
 ///
 /// `long_data` selects the data-item width: `false` = short (2-byte
@@ -2845,7 +2845,7 @@ fn push_item(out: &mut Vec<u8>, v: u32, item_bytes: usize) {
 /// `prev_planar` and `cur_planar` are the row-major flat arrays of
 /// bitplane rows in IFF order (`planes_per_row = n_planes +
 /// mask_plane`), each row `row_bytes` long — the same shape
-/// [`apply_op8`] consumes. `long_data` selects the data-item width
+/// `apply_op8` consumes. `long_data` selects the data-item width
 /// (`false` = short WORD/2-byte items → `ANHD.bits` bit 0 clear,
 /// `true` = long LONG/4-byte items → bit 0 set).
 ///
@@ -3150,7 +3150,7 @@ pub fn encode_anim_op8_timed(
 /// `prev_planar` and `cur_planar` are the row-major flat arrays of
 /// bitplane rows in IFF order (`planes_per_row = n_planes +
 /// mask_plane`), each row `row_bytes` long — the same shape
-/// [`apply_op4`] consumes. `long_data` selects the data-word width
+/// `apply_op4` consumes. `long_data` selects the data-word width
 /// (`false` = short 2-byte words → `ANHD.bits` bit 0 clear, `true` =
 /// long 4-byte words → bit 0 set).
 ///
@@ -3175,7 +3175,7 @@ pub fn encode_anim_op8_timed(
 /// This encoder always emits short (2-byte) op offsets (`ANHD.bits`
 /// bit 5 clear) and separate per-plane info lists (bit 2 clear), the
 /// configuration the reference routine reads. Compatible with the
-/// in-tree [`apply_op4`] decoder.
+/// in-tree `apply_op4` decoder.
 pub fn encode_op4_body(
     prev_planar: &[Vec<u8>],
     cur_planar: &[Vec<u8>],

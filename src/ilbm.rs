@@ -4036,7 +4036,7 @@ fn render_indexed_planar(parts: IndexedPlanarParts) -> Result<(IlbmImage, Indexe
 /// `ByteRun1` framing, so a `BMHD.compression != 0` ACBM is rejected as
 /// a documented gap rather than guessed. After de-contiguating ABIT
 /// into the same scanline-interleaved `rows_planar` layout that
-/// [`parse_ilbm`] builds, the shared [`render_indexed_planar`] pass
+/// [`parse_ilbm`] builds, the shared `render_indexed_planar` pass
 /// resolves EHB / SHAM / PCHG / HAM / mask exactly as for ILBM.
 ///
 /// The 24-bit literal-RGB (`n_planes == 24`) true-colour layout is not
@@ -6935,7 +6935,7 @@ impl DeepMovie {
     }
 
     /// The display-canvas size (`DGBL.DisplayWidth × DisplayHeight`, §1.1) onto
-    /// which a frame's DLOC sub-rectangle is placed by [`composite_frame`].
+    /// which a frame's DLOC sub-rectangle is placed by `composite_frame`.
     pub fn display_size(&self) -> (u16, u16) {
         (self.dgbl.display_width, self.dgbl.display_height)
     }
@@ -6997,7 +6997,7 @@ impl DeepMovie {
 /// §1.5b RUNLENGTH best-effort coding here; TVDC needs the caller-supplied
 /// table — [`parse_deep_frames_with_tvdc_table`]; HUFFMAN / DYNAMICHUFF
 /// rejected and JPEG surfaced via [`extract_deep_jpeg_frames`], see
-/// [`decode_deep_dbod`]). A FORM with a single DBOD yields a one-frame movie
+/// `decode_deep_dbod`). A FORM with a single DBOD yields a one-frame movie
 /// whose frame equals [`parse_deep`]'s output.
 pub fn parse_deep_frames(bytes: &[u8]) -> Result<DeepMovie> {
     parse_deep_frames_inner(bytes, None)
@@ -7165,7 +7165,7 @@ pub struct TvppImage {
 /// DLOC / DBOD / DCHG handling is identical to [`parse_deep_frames`]: every
 /// `DBOD` is decoded (per the DGBL compression method — NOCOMPRESSION and the
 /// §1.5b RUNLENGTH best-effort coding; TVDC / HUFFMAN / DYNAMICHUFF / JPEG
-/// rejected, see [`decode_deep_dbod`]) into one layer, each bound to its
+/// rejected, see `decode_deep_dbod`) into one layer, each bound to its
 /// preceding DLOC's dimensions (§1.3) else the DGBL display size. The
 /// TVPP-specific `MIXR` / `BGP1` / `BGP2` chunks are captured **raw** (their
 /// byte layout is not pinned down by any canonical reference); unknown chunks

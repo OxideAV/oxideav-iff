@@ -75,7 +75,7 @@ pub enum ChunkClass {
     /// `(c) ` — the §13 Copyright text chunk.
     Copyright = 9,
     /// `ANNO` — the §13 Annotation text chunk. §14 ¶ "Annotation
-    /// Chunk[s] -- in the order they appear in the FORM"; the
+    /// `Chunk[s]` -- in the order they appear in the FORM"; the
     /// document-order rule is honoured by
     /// [`Form::precedence_order`] which surfaces annotations in
     /// `Form::annotations` order.
@@ -110,7 +110,7 @@ impl ChunkClass {
     ///
     /// The `Copyright` variant returns `b"(c) "` exactly (open
     /// paren, lowercase `c`, close paren, space) per §13.0
-    /// ¶ "the 'c' is lowercase and there is a space [0x20] after
+    /// ¶ "the 'c' is lowercase and there is a space `[0x20]` after
     /// the close parenthesis." Callers comparing against `[u8; 4]`
     /// chunk-iter keys should therefore use this helper rather than
     /// hard-coding the ASCII bytes themselves.
@@ -189,7 +189,7 @@ impl<'a> Form<'a> {
     /// §12.0 [`ChunkClass::ApplicationSpecific`]) appear once per
     /// instance, preserving the document order each `Vec<...>` field
     /// on [`Form`] already records — matching the §14 ¶ "Annotation
-    /// Chunk[s] -- in the order they appear in the FORM" qualifier
+    /// `Chunk[s]` -- in the order they appear in the FORM" qualifier
     /// for `ANNO` and the analogous §8.0 ¶ "the saxels need not be
     /// ordered in any particular manner" / §10.0 ¶ "any number" /
     /// §12.0 ¶ "any number" wording for `SAXL`, `MIDI`, and `APPL`.
