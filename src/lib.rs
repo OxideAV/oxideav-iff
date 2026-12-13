@@ -43,18 +43,27 @@
 //! `CCRT`, `DRNG`), [`ilbm::parse_acbm`], [`ilbm::parse_deep_frames`],
 //! [`ilbm::parse_rgb8`] / [`ilbm::parse_rgbn`], [`ilbm::parse_tvpp`],
 //! [`anim::parse_anim`] and the per-operation ANIM encoders, the `8SVX`
-//! voice model in [`svx`] (framework-only) and the AIFF chunk parsers in
+//! voice model in `svx` (framework-only) and the AIFF chunk parsers in
 //! [`aiff`].
 //!
 //! # Framework use
 //!
-//! With the default-on `registry` feature the crate plugs into
-//! `oxideav-core`: [`register`] installs the `ilbm` image codec
-//! ([`make_decoder`] / [`make_encoder`], one whole FORM per packet, native
-//! layout out) and every IFF-family container demuxer and muxer
-//! (`iff_ilbm`, `iff_acbm`, `iff_rgb8`, `iff_rgbn`, `iff_deep`,
-//! `iff_tvpp`, `iff_anim`, `iff_8svx`, `aiff`); `From<IffImage> for
-//! VideoFrame` and [`IffImage::from_video_frame`] bridge the two layers.
+#![cfg_attr(
+    feature = "registry",
+    doc = r#"
+With the default-on `registry` feature the crate plugs into
+`oxideav-core`: [`register`] installs the `ilbm` image codec
+([`make_decoder`] / [`make_encoder`], one whole FORM per packet, native
+layout out) and every IFF-family container demuxer and muxer
+(`iff_ilbm`, `iff_acbm`, `iff_rgb8`, `iff_rgbn`, `iff_deep`,
+`iff_tvpp`, `iff_anim`, `iff_8svx`, `aiff`); `From<IffImage> for
+VideoFrame` and [`IffImage::from_video_frame`] bridge the two layers.
+"#
+)]
+#![cfg_attr(
+    not(feature = "registry"),
+    doc = "Enable `registry` to register the IFF containers and bridge [`IffImage`] to framework frames."
+)]
 
 pub mod aiff;
 pub mod anim;
